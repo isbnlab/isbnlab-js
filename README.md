@@ -131,7 +131,7 @@ Anyone can read a token that is shipped to the browser, so call the API from you
 | `PublishersApi` | `getPublisher(id)`, `findPublisher(name)`, `getPublishersByPrefix(prefix)` | Standard |
 | `SubjectsApi` | `getSubject(id)`, `findSubject(name)` | Standard |
 | `GenresApi` | `getGenre(id)`, `findGenre(nameOrBisacCode)` | Standard |
-| `BooksApi` | `searchBooks(query, limit, page, maxResults)` | Pro |
+| `BooksApi` | `searchBooks(query, limit, page, maxResults)`: up to 10 books a page, as short records (id, ISBNs, work ID, title, authors, covers, link; other fields `undefined`); get full books with `getBookByIsbn()` or `getBooksByIsbns()` | Pro |
 | `BooksApi` | `getEditionsByIsbn(isbn)`, `getEditionsByAsin(asin)` | Pro |
 
 Every method also has a `...Raw()` version that returns the full response, for example to read the rate-limit headers:

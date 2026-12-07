@@ -130,6 +130,14 @@ describe('BooksApi', () => {
     expect(typeof books[0]?.title).toBe('string');
   });
 
+  it('leaves a large search limit to the server', async () => {
+    // The API clamps limit to its public maximum; the client must not refuse a larger one.
+    const { config, calls } = mock(fixture('book-search.json'));
+    await new BooksApi(config).searchBooks('gathering storm', 50);
+
+    expectRequest(calls[0], '/api/search/book/gathering%20storm', '?limit=50');
+  });
+
   it('gets covers and other editions', async () => {
     const covers = mock(fixture('book-cover.json'));
     const cover = await new BooksApi(covers.config).getBookCoverByIsbn('9780765302304');
