@@ -166,6 +166,7 @@ describe('authors, publishers, subjects and genres', () => {
 
     expectRequest(calls[0], '/api/author/search/Robert%20Jordan');
     expect(author.name).toBe('Robert Jordan');
+    expect(author.id).toBe(3705408);
     expect(author.photos?.[0]?.width).toBe(330);
     expect(author.photos?.[0]?.url).toMatch(/^https:\/\//);
   });
@@ -183,16 +184,19 @@ describe('authors, publishers, subjects and genres', () => {
     expectRequest(publishers.calls[0], '/api/publisher/prefix/978-0-7653');
     expect(list.length).toBeGreaterThan(0);
     expect(typeof list[0]?.name).toBe('string');
+    expect(list[0]?.id).toBe(151);
 
     const subjects = mock(fixture('subject.json'));
     const subject = await new SubjectsApi(subjects.config).getSubject('1');
     expectRequest(subjects.calls[0], '/api/subject/1');
     expect(subject.name).toBeTruthy();
+    expect(subject.id).toBe(2604);
 
     const genres = mock(fixture('genre.json'));
     const genre = await new GenresApi(genres.config).findGenre('FIC009000');
     expectRequest(genres.calls[0], '/api/genre/search/FIC009000');
     expect(genre.bisacCode).toBeTruthy();
+    expect(genre.id).toBe(1495);
   });
 });
 

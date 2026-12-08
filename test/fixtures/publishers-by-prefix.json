@@ -1,5 +1,6 @@
 [
   {
+    "id": 151,
     "name": "Palgrave Macmillan",
     "prefix": "978-0-333",
     "country": "United Kingdom",
@@ -8,6 +9,7 @@
     "editionCount": 77122
   },
   {
+    "id": 130,
     "name": "St. Martin's Press",
     "prefix": "978-0-312",
     "country": "United States of America",
