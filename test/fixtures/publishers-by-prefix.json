@@ -1,20 +1,20 @@
 [
   {
-    "id": 151,
-    "name": "Palgrave Macmillan",
-    "prefix": "978-0-333",
-    "country": "United Kingdom",
-    "url": null,
-    "slug": "palgrave-macmillan",
-    "editionCount": 77122
+    "id": 5569,
+    "name": "Tor Books",
+    "prefix": "978-0-7653",
+    "country": "United States of America",
+    "url": "http://www.tor.com/",
+    "slug": "tor-books",
+    "editionCount": 7517
   },
   {
-    "id": 130,
-    "name": "St. Martin's Press",
-    "prefix": "978-0-312",
+    "id": 5499,
+    "name": "Forge Books",
+    "prefix": "978-0-7653",
     "country": "United States of America",
-    "url": null,
-    "slug": "st-martin-s-press",
-    "editionCount": 61232
+    "url": "http://www.tor.com/",
+    "slug": "forge-books",
+    "editionCount": 2548
   }
 ]

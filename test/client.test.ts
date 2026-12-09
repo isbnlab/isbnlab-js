@@ -184,7 +184,8 @@ describe('authors, publishers, subjects and genres', () => {
     expectRequest(publishers.calls[0], '/api/publisher/prefix/978-0-7653');
     expect(list.length).toBeGreaterThan(0);
     expect(typeof list[0]?.name).toBe('string');
-    expect(list[0]?.id).toBe(151);
+    expect(list[0]?.id).toBe(5569);
+    expect(list[0]?.prefix).toBe('978-0-7653');
 
     const subjects = mock(fixture('subject.json'));
     const subject = await new SubjectsApi(subjects.config).getSubject('1');

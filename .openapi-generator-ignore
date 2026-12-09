@@ -1,5 +1,6 @@
 # Hand-maintained; the generator must not overwrite these.
 README.md
+CHANGELOG.md
 LICENSE
 package.json
 package-lock.json

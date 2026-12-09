@@ -148,7 +148,7 @@ Field-by-field documentation: [API documentation](https://www.isbnlab.com/api-in
 
 ## Development
 
-`src/` is generated from the API's [OpenAPI document](https://www.isbnlab.com/api/docs.jsonopenapi) with [OpenAPI Generator](https://openapi-generator.tech/), so changes to it are made in the generator and arrive with the next release; please open an issue rather than a pull request for that folder. `README.md`, `package.json`, the build configuration and `test/` are maintained by hand.
+`src/` is generated from the API's [OpenAPI document](https://www.isbnlab.com/api/docs.jsonopenapi) with [OpenAPI Generator](https://openapi-generator.tech/), so changes to it are made in the generator and arrive with the next release; please open an issue rather than a pull request for that folder. `README.md`, `CHANGELOG.md`, `package.json`, the build configuration and `test/` are maintained by hand.
 
 ```bash
 npm install
