@@ -47,7 +47,40 @@
     "name": "Wheel of time",
     "number": 12,
     "parent": null,
-    "otherSeries": [],
+    "otherSeries": [
+      {
+        "id": 1282844,
+        "identifier": "17f36478bb0a938a54f5f27e67895523",
+        "slug": "la-rueda-del-tiempo",
+        "name": "La Rueda del Tiempo",
+        "number": 18,
+        "kind": "story",
+        "parent": null,
+        "previousBook": {
+          "isbn10": "0312873077",
+          "isbn13": "9780312873073",
+          "title": "Knife of Dreams",
+          "slug": "knife-of-dreams",
+          "number": 17,
+          "workId": 1234567,
+          "workSlug": "knife-of-dreams"
+        },
+        "nextBook": null
+      },
+      {
+        "id": 61785,
+        "identifier": null,
+        "slug": "wheel-of-time-companion",
+        "name": "Wheel of Time companion",
+        "number": null,
+        "kind": "collection",
+        "parent": {
+          "id": 50175,
+          "slug": "wheel-of-time",
+          "name": "Wheel of time"
+        }
+      }
+    ],
     "previousBook": {
       "isbn10": "0312873077",
       "isbn13": "9780312873073",

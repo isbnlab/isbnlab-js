@@ -83,6 +83,20 @@ describe('BooksApi', () => {
     expect(book.isbnModel?.isbn13).toBe('9780765302304');
   });
 
+  it('reads the previous and next book of each other series', async () => {
+    const { config } = mock(fixture('book.json'));
+    const book = await new BooksApi(config).getBookByIsbn('9780765302304');
+    const [story, companion] = book.series?.otherSeries ?? [];
+
+    expect(story?.previousBook?.isbn13).toBe('9780312873073');
+    expect(story?.previousBook?.number).toBe(17);
+    expect(story?.nextBook).toBeUndefined();
+    // Older records leave both out.
+    expect(companion?.name).toBe('Wheel of Time companion');
+    expect(companion?.previousBook).toBeUndefined();
+    expect(companion?.nextBook).toBeUndefined();
+  });
+
   it('gets several books by ISBN in one request', async () => {
     const { config, calls } = mock(fixture('books-batch.json'));
     const books = await new BooksApi(config).getBooksByIsbns({

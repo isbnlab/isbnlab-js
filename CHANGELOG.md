@@ -2,6 +2,12 @@
 
 Releases of `isbnlab` (npm). Each version supports the ISBNLab API version given; the API's own changes are listed in its [documentation](https://www.isbnlab.com/api-information).
 
+## 0.6.0 (2026-12-28, API 2.3.0)
+
+Additions only, nothing renamed or removed.
+
+- Each entry in a book's `series.otherSeries` has `previousBook` and `nextBook`: the `SeriesBook` before and after this one in that series, `undefined` when there is none.
+
 ## 0.5.0 (2026-12-08, API 2.2.0)
 
 Additions only, nothing renamed or removed.
