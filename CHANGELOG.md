@@ -2,6 +2,11 @@
 
 Releases of `isbnlab` (npm). Each version supports the ISBNLab API version given; the API's own changes are listed in its [documentation](https://www.isbnlab.com/api-information).
 
+## 0.7.0 (2026-12-28, API 2.3.0)
+
+- Needs Node.js 20 or later: Node.js 18 is past its end of life. The client's code has not changed.
+- Development tools updated (vitest 5, vite 8, tsup 9, TypeScript 6), which clears their security advisories. The package still has no runtime dependencies.
+
 ## 0.6.0 (2026-12-28, API 2.3.0)
 
 Additions only, nothing renamed or removed.

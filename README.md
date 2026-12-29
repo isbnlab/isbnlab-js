@@ -2,7 +2,7 @@
 
 The official JavaScript and TypeScript client for the [ISBNLab book metadata API](https://www.isbnlab.com/api-information). Look up a book by ISBN and get its title, authors, publishers, series, BISAC genres, formats, page count, description and every other edition, from a catalog of more than 100 million editions. It also validates and converts ISBN-10, ISBN-13, EAN and Amazon ASIN.
 
-Typed, with no runtime dependencies: it uses the built-in `fetch` of Node.js 18+, Deno, Bun and browsers. Works with `import` and `require`.
+Typed, with no runtime dependencies: it uses the built-in `fetch` of Node.js 20+, Deno, Bun and browsers. Works with `import` and `require`.
 
 ## Install
 

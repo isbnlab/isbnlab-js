@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ['18', '20', '22']
+        node: ['22', '24']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -25,4 +25,9 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm run test:dist
+      # The build tools need Node 22; the built package supports Node 20.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20'
       - run: npm run test:dist
