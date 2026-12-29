@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 import type { RetailLink } from './RetailLink';
 import {
     RetailLinkFromJSON,
@@ -85,232 +85,156 @@ import {
 export interface Book {
     /**
      * 
-     * @type {number}
-     * @memberof Book
      */
-    readonly id?: number | null;
+    readonly id?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    isbn10?: string | null;
+    isbn10?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    isbn13?: string | null;
+    isbn13?: string | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof Book
      */
-    workId?: number | null;
+    workId?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    title?: string | null;
+    title?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    subtitle?: string | null;
+    subtitle?: string | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof Book
      */
-    numberOfPages?: number | null;
+    numberOfPages?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    description?: string | null;
+    description?: string | null | undefined;
     /**
      * 
-     * @type {Array<EntityRef>}
-     * @memberof Book
      */
-    publishers?: Array<EntityRef> | null;
+    publishers?: Array<EntityRef> | null | undefined;
     /**
      * 
-     * @type {Array<EntityRef>}
-     * @memberof Book
      */
-    imprint?: Array<EntityRef> | null;
+    imprint?: Array<EntityRef> | null | undefined;
     /**
      * 
-     * @type {Date}
-     * @memberof Book
      */
-    publishDate?: Date | null;
+    publishDate?: Date | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    physicalFormat?: string | null;
+    physicalFormat?: string | null | undefined;
     /**
      * 
-     * @type {Array<string>}
-     * @memberof Book
      */
-    covers?: Array<string> | null;
+    covers?: Array<string> | null | undefined;
     /**
      * 
-     * @type {Array<EntityRef>}
-     * @memberof Book
      */
-    authors?: Array<EntityRef> | null;
+    authors?: Array<EntityRef> | null | undefined;
     /**
      * 
-     * @type {Array<Contributor>}
-     * @memberof Book
      */
-    contributors?: Array<Contributor> | null;
+    contributors?: Array<Contributor> | null | undefined;
     /**
      * 
-     * @type {Array<SubjectRef>}
-     * @memberof Book
      */
-    subjects?: Array<SubjectRef> | null;
+    subjects?: Array<SubjectRef> | null | undefined;
     /**
      * 
-     * @type {Series}
-     * @memberof Book
      */
-    series?: Series | null;
+    series?: Series | null | undefined;
     /**
      * 
-     * @type {Array<EntityRef>}
-     * @memberof Book
      */
-    genres?: Array<EntityRef> | null;
+    genres?: Array<EntityRef> | null | undefined;
     /**
      * 
-     * @type {Array<EditionRef>}
-     * @memberof Book
      */
-    otherEditions?: Array<EditionRef> | null;
+    otherEditions?: Array<EditionRef> | null | undefined;
     /**
      * 
-     * @type {EditionRef}
-     * @memberof Book
      */
-    previousEdition?: EditionRef | null;
+    previousEdition?: EditionRef | null | undefined;
     /**
      * 
-     * @type {EditionRef}
-     * @memberof Book
      */
-    nextEdition?: EditionRef | null;
+    nextEdition?: EditionRef | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    physicalDimensions?: string | null;
+    physicalDimensions?: string | null | undefined;
     /**
      * 
-     * @type {Ratings}
-     * @memberof Book
      */
-    ratings?: Ratings | null;
+    ratings?: Ratings | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    language?: string | null;
+    language?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    saleStatus?: string | null;
+    saleStatus?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    excerpt?: string | null;
+    excerpt?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    reviewQuotes?: string | null;
+    reviewQuotes?: string | null | undefined;
     /**
      * 
-     * @type {Array<RetailLink>}
-     * @memberof Book
      */
-    retailLinks?: Array<RetailLink> | null;
+    retailLinks?: Array<RetailLink> | null | undefined;
     /**
      * 
-     * @type {Array<Category>}
-     * @memberof Book
      */
-    categories?: Array<Category> | null;
+    categories?: Array<Category> | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    aiSummary?: string | null;
+    aiSummary?: string | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof Book
      */
-    canonicalEditionId?: number | null;
+    canonicalEditionId?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    languageCode?: string | null;
+    languageCode?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    publishDatePrecision?: BookPublishDatePrecisionEnum | null;
+    publishDatePrecision?: BookPublishDatePrecisionEnum | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof Book
      */
-    estimatedReadTime?: number | null;
+    estimatedReadTime?: number | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof Book
      */
-    languagesCount?: number | null;
+    languagesCount?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Book
      */
-    link?: string | null;
+    link?: string | null | undefined;
     /**
      * 
-     * @type {IsbnDetails}
-     * @memberof Book
      */
-    isbnModel?: IsbnDetails | null;
+    isbnModel?: IsbnDetails | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof Book
      */
-    readonly otherEditionsCount?: number | null;
+    readonly otherEditionsCount?: number | null | undefined;
 }
 
 
@@ -321,7 +245,7 @@ export const BookPublishDatePrecisionEnum = {
     Year: 'year',
     Month: 'month',
     Day: 'day',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 export type BookPublishDatePrecisionEnum = typeof BookPublishDatePrecisionEnum[keyof typeof BookPublishDatePrecisionEnum];
 
@@ -343,49 +267,49 @@ export function BookFromJSONTyped(json: any, ignoreDiscriminator: boolean): Book
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'isbn10': json['isbn10'] == null ? undefined : json['isbn10'],
-        'isbn13': json['isbn13'] == null ? undefined : json['isbn13'],
-        'workId': json['workId'] == null ? undefined : json['workId'],
-        'title': json['title'] == null ? undefined : json['title'],
-        'subtitle': json['subtitle'] == null ? undefined : json['subtitle'],
-        'numberOfPages': json['numberOfPages'] == null ? undefined : json['numberOfPages'],
-        'description': json['description'] == null ? undefined : json['description'],
-        'publishers': json['publishers'] == null ? undefined : ((json['publishers'] as Array<any>).map(EntityRefFromJSON)),
-        'imprint': json['imprint'] == null ? undefined : ((json['imprint'] as Array<any>).map(EntityRefFromJSON)),
-        'publishDate': json['publishDate'] == null ? undefined : (new Date(json['publishDate'])),
-        'physicalFormat': json['physicalFormat'] == null ? undefined : json['physicalFormat'],
-        'covers': json['covers'] == null ? undefined : json['covers'],
-        'authors': json['authors'] == null ? undefined : ((json['authors'] as Array<any>).map(EntityRefFromJSON)),
-        'contributors': json['contributors'] == null ? undefined : ((json['contributors'] as Array<any>).map(ContributorFromJSON)),
-        'subjects': json['subjects'] == null ? undefined : ((json['subjects'] as Array<any>).map(SubjectRefFromJSON)),
-        'series': json['series'] == null ? undefined : SeriesFromJSON(json['series']),
-        'genres': json['genres'] == null ? undefined : ((json['genres'] as Array<any>).map(EntityRefFromJSON)),
-        'otherEditions': json['otherEditions'] == null ? undefined : ((json['otherEditions'] as Array<any>).map(EditionRefFromJSON)),
-        'previousEdition': json['previousEdition'] == null ? undefined : EditionRefFromJSON(json['previousEdition']),
-        'nextEdition': json['nextEdition'] == null ? undefined : EditionRefFromJSON(json['nextEdition']),
-        'physicalDimensions': json['physicalDimensions'] == null ? undefined : json['physicalDimensions'],
-        'ratings': json['ratings'] == null ? undefined : RatingsFromJSON(json['ratings']),
-        'language': json['language'] == null ? undefined : json['language'],
-        'saleStatus': json['saleStatus'] == null ? undefined : json['saleStatus'],
-        'excerpt': json['excerpt'] == null ? undefined : json['excerpt'],
-        'reviewQuotes': json['reviewQuotes'] == null ? undefined : json['reviewQuotes'],
-        'retailLinks': json['retailLinks'] == null ? undefined : ((json['retailLinks'] as Array<any>).map(RetailLinkFromJSON)),
-        'categories': json['categories'] == null ? undefined : ((json['categories'] as Array<any>).map(CategoryFromJSON)),
-        'aiSummary': json['aiSummary'] == null ? undefined : json['aiSummary'],
-        'canonicalEditionId': json['canonicalEditionId'] == null ? undefined : json['canonicalEditionId'],
-        'languageCode': json['languageCode'] == null ? undefined : json['languageCode'],
-        'publishDatePrecision': json['publishDatePrecision'] == null ? undefined : json['publishDatePrecision'],
-        'estimatedReadTime': json['estimatedReadTime'] == null ? undefined : json['estimatedReadTime'],
-        'languagesCount': json['languagesCount'] == null ? undefined : json['languagesCount'],
-        'link': json['link'] == null ? undefined : json['link'],
-        'isbnModel': json['isbnModel'] == null ? undefined : IsbnDetailsFromJSON(json['isbnModel']),
-        'otherEditionsCount': json['otherEditionsCount'] == null ? undefined : json['otherEditionsCount'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'isbn10': json['isbn10'] === undefined ? undefined : json['isbn10'] === null ? null : json['isbn10'],
+        'isbn13': json['isbn13'] === undefined ? undefined : json['isbn13'] === null ? null : json['isbn13'],
+        'workId': json['workId'] === undefined ? undefined : json['workId'] === null ? null : json['workId'],
+        'title': json['title'] === undefined ? undefined : json['title'] === null ? null : json['title'],
+        'subtitle': json['subtitle'] === undefined ? undefined : json['subtitle'] === null ? null : json['subtitle'],
+        'numberOfPages': json['numberOfPages'] === undefined ? undefined : json['numberOfPages'] === null ? null : json['numberOfPages'],
+        'description': json['description'] === undefined ? undefined : json['description'] === null ? null : json['description'],
+        'publishers': json['publishers'] === undefined ? undefined : json['publishers'] === null ? null : ((json['publishers'] as Array<any>).map(EntityRefFromJSON)),
+        'imprint': json['imprint'] === undefined ? undefined : json['imprint'] === null ? null : ((json['imprint'] as Array<any>).map(EntityRefFromJSON)),
+        'publishDate': json['publishDate'] === undefined ? undefined : json['publishDate'] === null ? null : (parseDateTime(json['publishDate'])),
+        'physicalFormat': json['physicalFormat'] === undefined ? undefined : json['physicalFormat'] === null ? null : json['physicalFormat'],
+        'covers': json['covers'] === undefined ? undefined : json['covers'] === null ? null : json['covers'],
+        'authors': json['authors'] === undefined ? undefined : json['authors'] === null ? null : ((json['authors'] as Array<any>).map(EntityRefFromJSON)),
+        'contributors': json['contributors'] === undefined ? undefined : json['contributors'] === null ? null : ((json['contributors'] as Array<any>).map(ContributorFromJSON)),
+        'subjects': json['subjects'] === undefined ? undefined : json['subjects'] === null ? null : ((json['subjects'] as Array<any>).map(SubjectRefFromJSON)),
+        'series': json['series'] === undefined ? undefined : json['series'] === null ? null : SeriesFromJSON(json['series']),
+        'genres': json['genres'] === undefined ? undefined : json['genres'] === null ? null : ((json['genres'] as Array<any>).map(EntityRefFromJSON)),
+        'otherEditions': json['otherEditions'] === undefined ? undefined : json['otherEditions'] === null ? null : ((json['otherEditions'] as Array<any>).map(EditionRefFromJSON)),
+        'previousEdition': json['previousEdition'] === undefined ? undefined : json['previousEdition'] === null ? null : EditionRefFromJSON(json['previousEdition']),
+        'nextEdition': json['nextEdition'] === undefined ? undefined : json['nextEdition'] === null ? null : EditionRefFromJSON(json['nextEdition']),
+        'physicalDimensions': json['physicalDimensions'] === undefined ? undefined : json['physicalDimensions'] === null ? null : json['physicalDimensions'],
+        'ratings': json['ratings'] === undefined ? undefined : json['ratings'] === null ? null : RatingsFromJSON(json['ratings']),
+        'language': json['language'] === undefined ? undefined : json['language'] === null ? null : json['language'],
+        'saleStatus': json['saleStatus'] === undefined ? undefined : json['saleStatus'] === null ? null : json['saleStatus'],
+        'excerpt': json['excerpt'] === undefined ? undefined : json['excerpt'] === null ? null : json['excerpt'],
+        'reviewQuotes': json['reviewQuotes'] === undefined ? undefined : json['reviewQuotes'] === null ? null : json['reviewQuotes'],
+        'retailLinks': json['retailLinks'] === undefined ? undefined : json['retailLinks'] === null ? null : ((json['retailLinks'] as Array<any>).map(RetailLinkFromJSON)),
+        'categories': json['categories'] === undefined ? undefined : json['categories'] === null ? null : ((json['categories'] as Array<any>).map(CategoryFromJSON)),
+        'aiSummary': json['aiSummary'] === undefined ? undefined : json['aiSummary'] === null ? null : json['aiSummary'],
+        'canonicalEditionId': json['canonicalEditionId'] === undefined ? undefined : json['canonicalEditionId'] === null ? null : json['canonicalEditionId'],
+        'languageCode': json['languageCode'] === undefined ? undefined : json['languageCode'] === null ? null : json['languageCode'],
+        'publishDatePrecision': json['publishDatePrecision'] === undefined ? undefined : json['publishDatePrecision'] === null ? null : json['publishDatePrecision'],
+        'estimatedReadTime': json['estimatedReadTime'] === undefined ? undefined : json['estimatedReadTime'] === null ? null : json['estimatedReadTime'],
+        'languagesCount': json['languagesCount'] === undefined ? undefined : json['languagesCount'] === null ? null : json['languagesCount'],
+        'link': json['link'] === undefined ? undefined : json['link'] === null ? null : json['link'],
+        'isbnModel': json['isbnModel'] === undefined ? undefined : json['isbnModel'] === null ? null : IsbnDetailsFromJSON(json['isbnModel']),
+        'otherEditionsCount': json['otherEditionsCount'] === undefined ? undefined : json['otherEditionsCount'] === null ? null : json['otherEditionsCount'],
     };
 }
 
-export function BookToJSON(json: any): Book {
-    return BookToJSONTyped(json, false);
+export function BookToJSON(value?: Omit<Book, 'id'|'otherEditionsCount'> | null): any {
+    return BookToJSONTyped(value, false);
 }
 
 export function BookToJSONTyped(value?: Omit<Book, 'id'|'otherEditionsCount'> | null, ignoreDiscriminator: boolean = false): any {
@@ -404,7 +328,7 @@ export function BookToJSONTyped(value?: Omit<Book, 'id'|'otherEditionsCount'> | 
         'description': value['description'],
         'publishers': value['publishers'] == null ? undefined : ((value['publishers'] as Array<any>).map(EntityRefToJSON)),
         'imprint': value['imprint'] == null ? undefined : ((value['imprint'] as Array<any>).map(EntityRefToJSON)),
-        'publishDate': value['publishDate'] === null ? null : ((value['publishDate'] as any)?.toISOString()),
+        'publishDate': value['publishDate'] == null ? value['publishDate'] : serializeDateTime(value['publishDate']),
         'physicalFormat': value['physicalFormat'],
         'covers': value['covers'],
         'authors': value['authors'] == null ? undefined : ((value['authors'] as Array<any>).map(EntityRefToJSON)),

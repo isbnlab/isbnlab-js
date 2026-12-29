@@ -21,16 +21,12 @@ import { mapValues } from '../runtime';
 export interface BookBatchRequest {
     /**
      * ISBN-10s or ISBN-13s, hyphens allowed. Up to 25 on Standard, 100 on Pro and 500 on Business; the API refuses more with a 400.
-     * @type {Array<string>}
-     * @memberof BookBatchRequest
      */
     isbns: Array<string>;
     /**
      * Fields left out by default. Add "otherEditions" to get each book's other editions (Pro and above).
-     * @type {Array<string>}
-     * @memberof BookBatchRequest
      */
-    include?: Array<string>;
+    include?: Array<string> | undefined;
 }
 
 /**
@@ -56,8 +52,8 @@ export function BookBatchRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function BookBatchRequestToJSON(json: any): BookBatchRequest {
-    return BookBatchRequestToJSONTyped(json, false);
+export function BookBatchRequestToJSON(value?: BookBatchRequest | null): any {
+    return BookBatchRequestToJSONTyped(value, false);
 }
 
 export function BookBatchRequestToJSONTyped(value?: BookBatchRequest | null, ignoreDiscriminator: boolean = false): any {

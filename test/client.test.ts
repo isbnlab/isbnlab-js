@@ -90,7 +90,7 @@ describe('BooksApi', () => {
 
     expect(story?.previousBook?.isbn13).toBe('9780312873073');
     expect(story?.previousBook?.number).toBe(17);
-    expect(story?.nextBook).toBeUndefined();
+    expect(story?.nextBook).toBeNull();
     // Older records leave both out.
     expect(companion?.name).toBe('Wheel of Time companion');
     expect(companion?.previousBook).toBeUndefined();
@@ -111,7 +111,7 @@ describe('BooksApi', () => {
     // Misses are left out, so match by ISBN, not by position.
     expect(books.map((b) => b.isbn13)).toEqual(['9780765302304', '9780000000002']);
     expect(books[0]?.publishDate).toBeInstanceOf(Date);
-    expect(books[0]?.otherEditions).toBeUndefined();
+    expect(books[0]?.otherEditions).toBeNull();
     expect(books[0]?.otherEditionsCount).toBe(2);
   });
 
@@ -163,8 +163,8 @@ describe('BooksApi', () => {
 
     const elsewhere = mock(fixture('book-cover-elsewhere.json'));
     const other = await new BooksApi(elsewhere.config).getBookCoverByIsbn('9780765302304');
-    // A null from the API arrives as undefined, like every empty field in this client.
-    expect(other.sizes?.[1]).toEqual({ url: 'https://example.com/elsewhere.jpg', w200: undefined, w400: undefined, w800: undefined });
+    // A null from the API stays null; a field the API leaves out is undefined.
+    expect(other.sizes?.[1]).toEqual({ url: 'https://example.com/elsewhere.jpg', w200: null, w400: null, w800: null });
 
     const editions = mock(fixture('book-editions.json'));
     const result = await new BooksApi(editions.config).getEditionsByIsbn('9780765302304');
@@ -271,9 +271,9 @@ describe('fields that depend on the plan', () => {
     const response = await new BooksApi(config).getBookByIsbnRaw({ isbn: '9780765302304' });
     const book = await response.value();
 
-    expect(book.otherEditions).toBeUndefined();
-    expect(book.previousEdition).toBeUndefined();
-    expect(book.nextEdition).toBeUndefined();
+    expect(book.otherEditions).toBeNull();
+    expect(book.previousEdition).toBeNull();
+    expect(book.nextEdition).toBeNull();
     expect(book.otherEditionsCount).toBe(2);
     expect(restrictedFields(response)).toEqual(['otherEditions', 'previousEdition', 'nextEdition']);
     expect(restrictedFields(response.raw)).toEqual(['otherEditions', 'previousEdition', 'nextEdition']);

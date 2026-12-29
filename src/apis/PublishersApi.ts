@@ -12,27 +12,36 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Publisher,
-} from '../models/index';
 import {
+    type Publisher,
     PublisherFromJSON,
     PublisherToJSON,
-} from '../models/index';
+} from '../models/Publisher';
 
 export interface FindPublisherRequest {
+    /**
+     * Name to search for.
+     */
     search: string;
 }
 
 export interface GetPublisherRequest {
+    /**
+     * Publisher identifier
+     */
     id: string;
 }
 
 export interface GetPublishersByPrefixRequest {
+    /**
+     * An ISBN registrant prefix such as 978-0-7653, with or without hyphens, or a whole ISBN.
+     */
     prefix: string;
-    page?: number;
+    /**
+     * The collection page number
+     */
+    page?: number | undefined;
 }
 
 /**
@@ -41,9 +50,9 @@ export interface GetPublishersByPrefixRequest {
 export class PublishersApi extends runtime.BaseAPI {
 
     /**
-     * Find a publisher by name.
+     * Creates request options for findPublisher without sending the request
      */
-    async findPublisherRaw(requestParameters: FindPublisherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Publisher>> {
+    async findPublisherRequestOpts(requestParameters: FindPublisherRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['search'] == null) {
             throw new runtime.RequiredError(
                 'search',
@@ -69,14 +78,22 @@ export class PublishersApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/publisher/search/{search}`;
-        urlPath = urlPath.replace(`{${"search"}}`, encodeURIComponent(String(requestParameters['search'])));
+        urlPath = urlPath.replace('{search}', encodeURIComponent(String(requestParameters['search'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Find a publisher by name.
+     */
+    async findPublisherRaw(requestParameters: FindPublisherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Publisher>> {
+        const requestOptions = await this.findPublisherRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => PublisherFromJSON(jsonValue));
     }
@@ -90,9 +107,9 @@ export class PublishersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Look up a publisher by id.
+     * Creates request options for getPublisher without sending the request
      */
-    async getPublisherRaw(requestParameters: GetPublisherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Publisher>> {
+    async getPublisherRequestOpts(requestParameters: GetPublisherRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -118,14 +135,22 @@ export class PublishersApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/publisher/{id}`;
-        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Look up a publisher by id.
+     */
+    async getPublisherRaw(requestParameters: GetPublisherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Publisher>> {
+        const requestOptions = await this.getPublisherRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => PublisherFromJSON(jsonValue));
     }
@@ -139,9 +164,9 @@ export class PublishersApi extends runtime.BaseAPI {
     }
 
     /**
-     * List the publishers that use an ISBN registrant prefix.
+     * Creates request options for getPublishersByPrefix without sending the request
      */
-    async getPublishersByPrefixRaw(requestParameters: GetPublishersByPrefixRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Publisher>>> {
+    async getPublishersByPrefixRequestOpts(requestParameters: GetPublishersByPrefixRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['prefix'] == null) {
             throw new runtime.RequiredError(
                 'prefix',
@@ -171,14 +196,22 @@ export class PublishersApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/publisher/prefix/{prefix}`;
-        urlPath = urlPath.replace(`{${"prefix"}}`, encodeURIComponent(String(requestParameters['prefix'])));
+        urlPath = urlPath.replace('{prefix}', encodeURIComponent(String(requestParameters['prefix'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * List the publishers that use an ISBN registrant prefix.
+     */
+    async getPublishersByPrefixRaw(requestParameters: GetPublishersByPrefixRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Publisher>>> {
+        const requestOptions = await this.getPublishersByPrefixRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(PublisherFromJSON));
     }

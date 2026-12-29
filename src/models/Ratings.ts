@@ -36,16 +36,12 @@ import {
 export interface Ratings {
     /**
      * 
-     * @type {RatingSummary}
-     * @memberof Ratings
      */
-    summary?: RatingSummary | null;
+    summary?: RatingSummary | null | undefined;
     /**
      * 
-     * @type {RatingCounts}
-     * @memberof Ratings
      */
-    counts?: RatingCounts | null;
+    counts?: RatingCounts | null | undefined;
 }
 
 /**
@@ -65,13 +61,13 @@ export function RatingsFromJSONTyped(json: any, ignoreDiscriminator: boolean): R
     }
     return {
         
-        'summary': json['summary'] == null ? undefined : RatingSummaryFromJSON(json['summary']),
-        'counts': json['counts'] == null ? undefined : RatingCountsFromJSON(json['counts']),
+        'summary': json['summary'] === undefined ? undefined : json['summary'] === null ? null : RatingSummaryFromJSON(json['summary']),
+        'counts': json['counts'] === undefined ? undefined : json['counts'] === null ? null : RatingCountsFromJSON(json['counts']),
     };
 }
 
-export function RatingsToJSON(json: any): Ratings {
-    return RatingsToJSONTyped(json, false);
+export function RatingsToJSON(value?: Ratings | null): any {
+    return RatingsToJSONTyped(value, false);
 }
 
 export function RatingsToJSONTyped(value?: Ratings | null, ignoreDiscriminator: boolean = false): any {

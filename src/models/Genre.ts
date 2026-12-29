@@ -21,28 +21,20 @@ import { mapValues } from '../runtime';
 export interface Genre {
     /**
      * 
-     * @type {number}
-     * @memberof Genre
      */
-    readonly id?: number | null;
+    readonly id?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Genre
      */
-    bisacCode?: string | null;
+    bisacCode?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Genre
      */
-    name?: string | null;
+    name?: string | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof Genre
      */
-    editionCount?: number | null;
+    editionCount?: number | null | undefined;
 }
 
 /**
@@ -62,15 +54,15 @@ export function GenreFromJSONTyped(json: any, ignoreDiscriminator: boolean): Gen
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'bisacCode': json['bisacCode'] == null ? undefined : json['bisacCode'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'editionCount': json['editionCount'] == null ? undefined : json['editionCount'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'bisacCode': json['bisacCode'] === undefined ? undefined : json['bisacCode'] === null ? null : json['bisacCode'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'editionCount': json['editionCount'] === undefined ? undefined : json['editionCount'] === null ? null : json['editionCount'],
     };
 }
 
-export function GenreToJSON(json: any): Genre {
-    return GenreToJSONTyped(json, false);
+export function GenreToJSON(value?: Omit<Genre, 'id'> | null): any {
+    return GenreToJSONTyped(value, false);
 }
 
 export function GenreToJSONTyped(value?: Omit<Genre, 'id'> | null, ignoreDiscriminator: boolean = false): any {

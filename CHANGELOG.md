@@ -2,6 +2,13 @@
 
 Releases of `isbnlab` (npm). Each version supports the ISBNLab API version given; the API's own changes are listed in its [documentation](https://www.isbnlab.com/api-information).
 
+## 0.8.0 (2026-12-29, API 2.3.0)
+
+Generated with OpenAPI Generator 7.29.0 (before: 7.14.0).
+
+- **Changed:** a field the API sends as `null` is now `null`; it used to become `undefined`. The types already allowed both. Check for an empty field with `== null`, `?.` or `??`, not `=== undefined`.
+- Each method has a `...RequestOpts()` variant that builds the request without sending it.
+
 ## 0.7.0 (2026-12-28, API 2.3.0)
 
 - Needs Node.js 20 or later: Node.js 18 is past its end of life. The client's code has not changed.

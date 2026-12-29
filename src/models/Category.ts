@@ -21,22 +21,16 @@ import { mapValues } from '../runtime';
 export interface Category {
     /**
      * 
-     * @type {number}
-     * @memberof Category
      */
-    id?: number | null;
+    id?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Category
      */
-    name?: string | null;
+    name?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Category
      */
-    uri?: string | null;
+    uri?: string | null | undefined;
 }
 
 /**
@@ -56,14 +50,14 @@ export function CategoryFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'uri': json['uri'] == null ? undefined : json['uri'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'uri': json['uri'] === undefined ? undefined : json['uri'] === null ? null : json['uri'],
     };
 }
 
-export function CategoryToJSON(json: any): Category {
-    return CategoryToJSONTyped(json, false);
+export function CategoryToJSON(value?: Category | null): any {
+    return CategoryToJSONTyped(value, false);
 }
 
 export function CategoryToJSONTyped(value?: Category | null, ignoreDiscriminator: boolean = false): any {

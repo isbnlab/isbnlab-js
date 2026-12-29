@@ -21,16 +21,12 @@ import { mapValues } from '../runtime';
 export interface RetailLink {
     /**
      * 
-     * @type {string}
-     * @memberof RetailLink
      */
-    retailer?: string | null;
+    retailer?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof RetailLink
      */
-    url?: string | null;
+    url?: string | null | undefined;
 }
 
 /**
@@ -50,13 +46,13 @@ export function RetailLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'retailer': json['retailer'] == null ? undefined : json['retailer'],
-        'url': json['url'] == null ? undefined : json['url'],
+        'retailer': json['retailer'] === undefined ? undefined : json['retailer'] === null ? null : json['retailer'],
+        'url': json['url'] === undefined ? undefined : json['url'] === null ? null : json['url'],
     };
 }
 
-export function RetailLinkToJSON(json: any): RetailLink {
-    return RetailLinkToJSONTyped(json, false);
+export function RetailLinkToJSON(value?: RetailLink | null): any {
+    return RetailLinkToJSONTyped(value, false);
 }
 
 export function RetailLinkToJSONTyped(value?: RetailLink | null, ignoreDiscriminator: boolean = false): any {

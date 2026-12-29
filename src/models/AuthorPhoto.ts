@@ -21,40 +21,28 @@ import { mapValues } from '../runtime';
 export interface AuthorPhoto {
     /**
      * 
-     * @type {string}
-     * @memberof AuthorPhoto
      */
-    url?: string | null;
+    url?: string | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof AuthorPhoto
      */
-    width?: number | null;
+    width?: number | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof AuthorPhoto
      */
-    height?: number | null;
+    height?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof AuthorPhoto
      */
-    credit?: string | null;
+    credit?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof AuthorPhoto
      */
-    license?: string | null;
+    license?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof AuthorPhoto
      */
-    licenseUrl?: string | null;
+    licenseUrl?: string | null | undefined;
 }
 
 /**
@@ -74,17 +62,17 @@ export function AuthorPhotoFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
-        'url': json['url'] == null ? undefined : json['url'],
-        'width': json['width'] == null ? undefined : json['width'],
-        'height': json['height'] == null ? undefined : json['height'],
-        'credit': json['credit'] == null ? undefined : json['credit'],
-        'license': json['license'] == null ? undefined : json['license'],
-        'licenseUrl': json['license_url'] == null ? undefined : json['license_url'],
+        'url': json['url'] === undefined ? undefined : json['url'] === null ? null : json['url'],
+        'width': json['width'] === undefined ? undefined : json['width'] === null ? null : json['width'],
+        'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
+        'credit': json['credit'] === undefined ? undefined : json['credit'] === null ? null : json['credit'],
+        'license': json['license'] === undefined ? undefined : json['license'] === null ? null : json['license'],
+        'licenseUrl': json['license_url'] === undefined ? undefined : json['license_url'] === null ? null : json['license_url'],
     };
 }
 
-export function AuthorPhotoToJSON(json: any): AuthorPhoto {
-    return AuthorPhotoToJSONTyped(json, false);
+export function AuthorPhotoToJSON(value?: AuthorPhoto | null): any {
+    return AuthorPhotoToJSONTyped(value, false);
 }
 
 export function AuthorPhotoToJSONTyped(value?: AuthorPhoto | null, ignoreDiscriminator: boolean = false): any {

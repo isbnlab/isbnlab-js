@@ -21,28 +21,20 @@ import { mapValues } from '../runtime';
 export interface CoverSize {
     /**
      * 
-     * @type {string}
-     * @memberof CoverSize
      */
-    url?: string | null;
+    url?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof CoverSize
      */
-    w200?: string | null;
+    w200?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof CoverSize
      */
-    w400?: string | null;
+    w400?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof CoverSize
      */
-    w800?: string | null;
+    w800?: string | null | undefined;
 }
 
 /**
@@ -62,15 +54,15 @@ export function CoverSizeFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
-        'url': json['url'] == null ? undefined : json['url'],
-        'w200': json['w200'] == null ? undefined : json['w200'],
-        'w400': json['w400'] == null ? undefined : json['w400'],
-        'w800': json['w800'] == null ? undefined : json['w800'],
+        'url': json['url'] === undefined ? undefined : json['url'] === null ? null : json['url'],
+        'w200': json['w200'] === undefined ? undefined : json['w200'] === null ? null : json['w200'],
+        'w400': json['w400'] === undefined ? undefined : json['w400'] === null ? null : json['w400'],
+        'w800': json['w800'] === undefined ? undefined : json['w800'] === null ? null : json['w800'],
     };
 }
 
-export function CoverSizeToJSON(json: any): CoverSize {
-    return CoverSizeToJSONTyped(json, false);
+export function CoverSizeToJSON(value?: CoverSize | null): any {
+    return CoverSizeToJSONTyped(value, false);
 }
 
 export function CoverSizeToJSONTyped(value?: CoverSize | null, ignoreDiscriminator: boolean = false): any {

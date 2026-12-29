@@ -21,28 +21,20 @@ import { mapValues } from '../runtime';
 export interface Contributor {
     /**
      * 
-     * @type {number}
-     * @memberof Contributor
      */
-    id?: number | null;
+    id?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Contributor
      */
-    slug?: string | null;
+    slug?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Contributor
      */
-    name?: string | null;
+    name?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Contributor
      */
-    role?: ContributorRoleEnum | null;
+    role?: ContributorRoleEnum | null | undefined;
 }
 
 
@@ -56,7 +48,7 @@ export const ContributorRoleEnum = {
     Narrator: 'narrator',
     Introduction: 'introduction',
     Photographer: 'photographer',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 export type ContributorRoleEnum = typeof ContributorRoleEnum[keyof typeof ContributorRoleEnum];
 
@@ -78,15 +70,15 @@ export function ContributorFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'slug': json['slug'] == null ? undefined : json['slug'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'role': json['role'] == null ? undefined : json['role'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'slug': json['slug'] === undefined ? undefined : json['slug'] === null ? null : json['slug'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'role': json['role'] === undefined ? undefined : json['role'] === null ? null : json['role'],
     };
 }
 
-export function ContributorToJSON(json: any): Contributor {
-    return ContributorToJSONTyped(json, false);
+export function ContributorToJSON(value?: Contributor | null): any {
+    return ContributorToJSONTyped(value, false);
 }
 
 export function ContributorToJSONTyped(value?: Contributor | null, ignoreDiscriminator: boolean = false): any {

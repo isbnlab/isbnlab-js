@@ -21,40 +21,28 @@ import { mapValues } from '../runtime';
 export interface Subject {
     /**
      * 
-     * @type {number}
-     * @memberof Subject
      */
-    readonly id?: number | null;
+    readonly id?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Subject
      */
-    name?: string | null;
+    name?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Subject
      */
-    identifier?: string | null;
+    identifier?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Subject
      */
-    slug?: string | null;
+    slug?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Subject
      */
-    firstChar?: string | null;
+    firstChar?: string | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof Subject
      */
-    editionCount?: number | null;
+    editionCount?: number | null | undefined;
 }
 
 /**
@@ -74,17 +62,17 @@ export function SubjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): S
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'identifier': json['identifier'] == null ? undefined : json['identifier'],
-        'slug': json['slug'] == null ? undefined : json['slug'],
-        'firstChar': json['firstChar'] == null ? undefined : json['firstChar'],
-        'editionCount': json['editionCount'] == null ? undefined : json['editionCount'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'identifier': json['identifier'] === undefined ? undefined : json['identifier'] === null ? null : json['identifier'],
+        'slug': json['slug'] === undefined ? undefined : json['slug'] === null ? null : json['slug'],
+        'firstChar': json['firstChar'] === undefined ? undefined : json['firstChar'] === null ? null : json['firstChar'],
+        'editionCount': json['editionCount'] === undefined ? undefined : json['editionCount'] === null ? null : json['editionCount'],
     };
 }
 
-export function SubjectToJSON(json: any): Subject {
-    return SubjectToJSONTyped(json, false);
+export function SubjectToJSON(value?: Omit<Subject, 'id'> | null): any {
+    return SubjectToJSONTyped(value, false);
 }
 
 export function SubjectToJSONTyped(value?: Omit<Subject, 'id'> | null, ignoreDiscriminator: boolean = false): any {

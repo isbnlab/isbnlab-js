@@ -21,46 +21,32 @@ import { mapValues } from '../runtime';
 export interface Publisher {
     /**
      * 
-     * @type {number}
-     * @memberof Publisher
      */
-    readonly id?: number | null;
+    readonly id?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Publisher
      */
-    name?: string | null;
+    name?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Publisher
      */
-    prefix?: string | null;
+    prefix?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Publisher
      */
-    country?: string | null;
+    country?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Publisher
      */
-    url?: string | null;
+    url?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Publisher
      */
-    slug?: string | null;
+    slug?: string | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof Publisher
      */
-    editionCount?: number | null;
+    editionCount?: number | null | undefined;
 }
 
 /**
@@ -80,18 +66,18 @@ export function PublisherFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'prefix': json['prefix'] == null ? undefined : json['prefix'],
-        'country': json['country'] == null ? undefined : json['country'],
-        'url': json['url'] == null ? undefined : json['url'],
-        'slug': json['slug'] == null ? undefined : json['slug'],
-        'editionCount': json['editionCount'] == null ? undefined : json['editionCount'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'prefix': json['prefix'] === undefined ? undefined : json['prefix'] === null ? null : json['prefix'],
+        'country': json['country'] === undefined ? undefined : json['country'] === null ? null : json['country'],
+        'url': json['url'] === undefined ? undefined : json['url'] === null ? null : json['url'],
+        'slug': json['slug'] === undefined ? undefined : json['slug'] === null ? null : json['slug'],
+        'editionCount': json['editionCount'] === undefined ? undefined : json['editionCount'] === null ? null : json['editionCount'],
     };
 }
 
-export function PublisherToJSON(json: any): Publisher {
-    return PublisherToJSONTyped(json, false);
+export function PublisherToJSON(value?: Omit<Publisher, 'id'> | null): any {
+    return PublisherToJSONTyped(value, false);
 }
 
 export function PublisherToJSONTyped(value?: Omit<Publisher, 'id'> | null, ignoreDiscriminator: boolean = false): any {

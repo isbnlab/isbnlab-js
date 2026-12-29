@@ -21,28 +21,20 @@ import { mapValues } from '../runtime';
 export interface SubjectRef {
     /**
      * 
-     * @type {number}
-     * @memberof SubjectRef
      */
-    id?: number | null;
+    id?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SubjectRef
      */
-    slug?: string | null;
+    slug?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SubjectRef
      */
-    name?: string | null;
+    name?: string | null | undefined;
     /**
      * 
-     * @type {boolean}
-     * @memberof SubjectRef
      */
-    inherited?: boolean | null;
+    inherited?: boolean | null | undefined;
 }
 
 /**
@@ -62,15 +54,15 @@ export function SubjectRefFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'slug': json['slug'] == null ? undefined : json['slug'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'inherited': json['inherited'] == null ? undefined : json['inherited'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'slug': json['slug'] === undefined ? undefined : json['slug'] === null ? null : json['slug'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'inherited': json['inherited'] === undefined ? undefined : json['inherited'] === null ? null : json['inherited'],
     };
 }
 
-export function SubjectRefToJSON(json: any): SubjectRef {
-    return SubjectRefToJSONTyped(json, false);
+export function SubjectRefToJSON(value?: SubjectRef | null): any {
+    return SubjectRefToJSONTyped(value, false);
 }
 
 export function SubjectRefToJSONTyped(value?: SubjectRef | null, ignoreDiscriminator: boolean = false): any {

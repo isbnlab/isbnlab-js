@@ -21,88 +21,60 @@ import { mapValues } from '../runtime';
 export interface IsbnDetails {
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    id?: string | null;
+    id?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    isbn10?: string | null;
+    isbn10?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    isbn10Formatted?: string | null;
+    isbn10Formatted?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    isbn13?: string | null;
+    isbn13?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    isbn13Formatted?: string | null;
+    isbn13Formatted?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    ean?: string | null;
+    ean?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    asin?: string | null;
+    asin?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    prefix?: string | null;
+    prefix?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    registrationGroup?: string | null;
+    registrationGroup?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    registrationGroupName?: string | null;
+    registrationGroupName?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    groupIdentifier?: string | null;
+    groupIdentifier?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    registrant?: string | null;
+    registrant?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    publication?: string | null;
+    publication?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof IsbnDetails
      */
-    checkDigit?: string | null;
+    checkDigit?: string | null | undefined;
 }
 
 /**
@@ -122,25 +94,25 @@ export function IsbnDetailsFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'isbn10': json['isbn10'] == null ? undefined : json['isbn10'],
-        'isbn10Formatted': json['isbn10Formatted'] == null ? undefined : json['isbn10Formatted'],
-        'isbn13': json['isbn13'] == null ? undefined : json['isbn13'],
-        'isbn13Formatted': json['isbn13Formatted'] == null ? undefined : json['isbn13Formatted'],
-        'ean': json['ean'] == null ? undefined : json['ean'],
-        'asin': json['asin'] == null ? undefined : json['asin'],
-        'prefix': json['prefix'] == null ? undefined : json['prefix'],
-        'registrationGroup': json['registrationGroup'] == null ? undefined : json['registrationGroup'],
-        'registrationGroupName': json['registrationGroupName'] == null ? undefined : json['registrationGroupName'],
-        'groupIdentifier': json['groupIdentifier'] == null ? undefined : json['groupIdentifier'],
-        'registrant': json['registrant'] == null ? undefined : json['registrant'],
-        'publication': json['publication'] == null ? undefined : json['publication'],
-        'checkDigit': json['checkDigit'] == null ? undefined : json['checkDigit'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'isbn10': json['isbn10'] === undefined ? undefined : json['isbn10'] === null ? null : json['isbn10'],
+        'isbn10Formatted': json['isbn10Formatted'] === undefined ? undefined : json['isbn10Formatted'] === null ? null : json['isbn10Formatted'],
+        'isbn13': json['isbn13'] === undefined ? undefined : json['isbn13'] === null ? null : json['isbn13'],
+        'isbn13Formatted': json['isbn13Formatted'] === undefined ? undefined : json['isbn13Formatted'] === null ? null : json['isbn13Formatted'],
+        'ean': json['ean'] === undefined ? undefined : json['ean'] === null ? null : json['ean'],
+        'asin': json['asin'] === undefined ? undefined : json['asin'] === null ? null : json['asin'],
+        'prefix': json['prefix'] === undefined ? undefined : json['prefix'] === null ? null : json['prefix'],
+        'registrationGroup': json['registrationGroup'] === undefined ? undefined : json['registrationGroup'] === null ? null : json['registrationGroup'],
+        'registrationGroupName': json['registrationGroupName'] === undefined ? undefined : json['registrationGroupName'] === null ? null : json['registrationGroupName'],
+        'groupIdentifier': json['groupIdentifier'] === undefined ? undefined : json['groupIdentifier'] === null ? null : json['groupIdentifier'],
+        'registrant': json['registrant'] === undefined ? undefined : json['registrant'] === null ? null : json['registrant'],
+        'publication': json['publication'] === undefined ? undefined : json['publication'] === null ? null : json['publication'],
+        'checkDigit': json['checkDigit'] === undefined ? undefined : json['checkDigit'] === null ? null : json['checkDigit'],
     };
 }
 
-export function IsbnDetailsToJSON(json: any): IsbnDetails {
-    return IsbnDetailsToJSONTyped(json, false);
+export function IsbnDetailsToJSON(value?: IsbnDetails | null): any {
+    return IsbnDetailsToJSONTyped(value, false);
 }
 
 export function IsbnDetailsToJSONTyped(value?: IsbnDetails | null, ignoreDiscriminator: boolean = false): any {

@@ -21,52 +21,36 @@ import { mapValues } from '../runtime';
 export interface EditionRef {
     /**
      * 
-     * @type {string}
-     * @memberof EditionRef
      */
-    isbn10?: string | null;
+    isbn10?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof EditionRef
      */
-    isbn13?: string | null;
+    isbn13?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof EditionRef
      */
-    title?: string | null;
+    title?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof EditionRef
      */
-    slug?: string | null;
+    slug?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof EditionRef
      */
-    published?: string | null;
+    published?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof EditionRef
      */
-    physicalFormat?: string | null;
+    physicalFormat?: string | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof EditionRef
      */
-    pages?: number | null;
+    pages?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof EditionRef
      */
-    imprint?: string | null;
+    imprint?: string | null | undefined;
 }
 
 /**
@@ -86,19 +70,19 @@ export function EditionRefFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'isbn10': json['isbn10'] == null ? undefined : json['isbn10'],
-        'isbn13': json['isbn13'] == null ? undefined : json['isbn13'],
-        'title': json['title'] == null ? undefined : json['title'],
-        'slug': json['slug'] == null ? undefined : json['slug'],
-        'published': json['published'] == null ? undefined : json['published'],
-        'physicalFormat': json['physicalFormat'] == null ? undefined : json['physicalFormat'],
-        'pages': json['pages'] == null ? undefined : json['pages'],
-        'imprint': json['imprint'] == null ? undefined : json['imprint'],
+        'isbn10': json['isbn10'] === undefined ? undefined : json['isbn10'] === null ? null : json['isbn10'],
+        'isbn13': json['isbn13'] === undefined ? undefined : json['isbn13'] === null ? null : json['isbn13'],
+        'title': json['title'] === undefined ? undefined : json['title'] === null ? null : json['title'],
+        'slug': json['slug'] === undefined ? undefined : json['slug'] === null ? null : json['slug'],
+        'published': json['published'] === undefined ? undefined : json['published'] === null ? null : json['published'],
+        'physicalFormat': json['physicalFormat'] === undefined ? undefined : json['physicalFormat'] === null ? null : json['physicalFormat'],
+        'pages': json['pages'] === undefined ? undefined : json['pages'] === null ? null : json['pages'],
+        'imprint': json['imprint'] === undefined ? undefined : json['imprint'] === null ? null : json['imprint'],
     };
 }
 
-export function EditionRefToJSON(json: any): EditionRef {
-    return EditionRefToJSONTyped(json, false);
+export function EditionRefToJSON(value?: EditionRef | null): any {
+    return EditionRefToJSONTyped(value, false);
 }
 
 export function EditionRefToJSONTyped(value?: EditionRef | null, ignoreDiscriminator: boolean = false): any {

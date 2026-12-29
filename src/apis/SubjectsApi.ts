@@ -12,21 +12,24 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Subject,
-} from '../models/index';
 import {
+    type Subject,
     SubjectFromJSON,
     SubjectToJSON,
-} from '../models/index';
+} from '../models/Subject';
 
 export interface FindSubjectRequest {
+    /**
+     * Name to search for.
+     */
     search: string;
 }
 
 export interface GetSubjectRequest {
+    /**
+     * Subject identifier
+     */
     id: string;
 }
 
@@ -36,9 +39,9 @@ export interface GetSubjectRequest {
 export class SubjectsApi extends runtime.BaseAPI {
 
     /**
-     * Find a subject by name.
+     * Creates request options for findSubject without sending the request
      */
-    async findSubjectRaw(requestParameters: FindSubjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Subject>> {
+    async findSubjectRequestOpts(requestParameters: FindSubjectRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['search'] == null) {
             throw new runtime.RequiredError(
                 'search',
@@ -64,14 +67,22 @@ export class SubjectsApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/subject/search/{search}`;
-        urlPath = urlPath.replace(`{${"search"}}`, encodeURIComponent(String(requestParameters['search'])));
+        urlPath = urlPath.replace('{search}', encodeURIComponent(String(requestParameters['search'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Find a subject by name.
+     */
+    async findSubjectRaw(requestParameters: FindSubjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Subject>> {
+        const requestOptions = await this.findSubjectRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => SubjectFromJSON(jsonValue));
     }
@@ -85,9 +96,9 @@ export class SubjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Look up a subject by id.
+     * Creates request options for getSubject without sending the request
      */
-    async getSubjectRaw(requestParameters: GetSubjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Subject>> {
+    async getSubjectRequestOpts(requestParameters: GetSubjectRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -113,14 +124,22 @@ export class SubjectsApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/subject/{id}`;
-        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Look up a subject by id.
+     */
+    async getSubjectRaw(requestParameters: GetSubjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Subject>> {
+        const requestOptions = await this.getSubjectRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => SubjectFromJSON(jsonValue));
     }

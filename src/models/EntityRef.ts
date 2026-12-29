@@ -21,22 +21,16 @@ import { mapValues } from '../runtime';
 export interface EntityRef {
     /**
      * 
-     * @type {number}
-     * @memberof EntityRef
      */
-    id?: number | null;
+    id?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof EntityRef
      */
-    slug?: string | null;
+    slug?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof EntityRef
      */
-    name?: string | null;
+    name?: string | null | undefined;
 }
 
 /**
@@ -56,14 +50,14 @@ export function EntityRefFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'slug': json['slug'] == null ? undefined : json['slug'],
-        'name': json['name'] == null ? undefined : json['name'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'slug': json['slug'] === undefined ? undefined : json['slug'] === null ? null : json['slug'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
     };
 }
 
-export function EntityRefToJSON(json: any): EntityRef {
-    return EntityRefToJSONTyped(json, false);
+export function EntityRefToJSON(value?: EntityRef | null): any {
+    return EntityRefToJSONTyped(value, false);
 }
 
 export function EntityRefToJSONTyped(value?: EntityRef | null, ignoreDiscriminator: boolean = false): any {

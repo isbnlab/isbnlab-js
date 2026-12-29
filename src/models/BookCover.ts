@@ -29,22 +29,16 @@ import {
 export interface BookCover {
     /**
      * 
-     * @type {string}
-     * @memberof BookCover
      */
-    isbn13?: string | null;
+    isbn13?: string | null | undefined;
     /**
      * 
-     * @type {Array<string>}
-     * @memberof BookCover
      */
-    covers?: Array<string> | null;
+    covers?: Array<string> | null | undefined;
     /**
      * 
-     * @type {Array<CoverSize>}
-     * @memberof BookCover
      */
-    sizes?: Array<CoverSize> | null;
+    sizes?: Array<CoverSize> | null | undefined;
 }
 
 /**
@@ -64,14 +58,14 @@ export function BookCoverFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
-        'isbn13': json['isbn13'] == null ? undefined : json['isbn13'],
-        'covers': json['covers'] == null ? undefined : json['covers'],
-        'sizes': json['sizes'] == null ? undefined : ((json['sizes'] as Array<any>).map(CoverSizeFromJSON)),
+        'isbn13': json['isbn13'] === undefined ? undefined : json['isbn13'] === null ? null : json['isbn13'],
+        'covers': json['covers'] === undefined ? undefined : json['covers'] === null ? null : json['covers'],
+        'sizes': json['sizes'] === undefined ? undefined : json['sizes'] === null ? null : ((json['sizes'] as Array<any>).map(CoverSizeFromJSON)),
     };
 }
 
-export function BookCoverToJSON(json: any): BookCover {
-    return BookCoverToJSONTyped(json, false);
+export function BookCoverToJSON(value?: BookCover | null): any {
+    return BookCoverToJSONTyped(value, false);
 }
 
 export function BookCoverToJSONTyped(value?: BookCover | null, ignoreDiscriminator: boolean = false): any {

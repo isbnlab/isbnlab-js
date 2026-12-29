@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 import type { AuthorPhoto } from './AuthorPhoto';
 import {
     AuthorPhotoFromJSON,
@@ -29,52 +29,36 @@ import {
 export interface Author {
     /**
      * 
-     * @type {number}
-     * @memberof Author
      */
-    readonly id?: number | null;
+    readonly id?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Author
      */
-    name?: string | null;
+    name?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Author
      */
-    slug?: string | null;
+    slug?: string | null | undefined;
     /**
      * 
-     * @type {Array<string>}
-     * @memberof Author
      */
-    alternativeNames?: Array<string> | null;
+    alternativeNames?: Array<string> | null | undefined;
     /**
      * 
-     * @type {Date}
-     * @memberof Author
      */
-    deathDate?: Date | null;
+    deathDate?: Date | null | undefined;
     /**
      * 
-     * @type {Date}
-     * @memberof Author
      */
-    birthDate?: Date | null;
+    birthDate?: Date | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof Author
      */
-    bio?: string | null;
+    bio?: string | null | undefined;
     /**
      * 
-     * @type {Array<AuthorPhoto>}
-     * @memberof Author
      */
-    photos?: Array<AuthorPhoto> | null;
+    photos?: Array<AuthorPhoto> | null | undefined;
 }
 
 /**
@@ -94,19 +78,19 @@ export function AuthorFromJSONTyped(json: any, ignoreDiscriminator: boolean): Au
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'slug': json['slug'] == null ? undefined : json['slug'],
-        'alternativeNames': json['alternativeNames'] == null ? undefined : json['alternativeNames'],
-        'deathDate': json['deathDate'] == null ? undefined : (new Date(json['deathDate'])),
-        'birthDate': json['birthDate'] == null ? undefined : (new Date(json['birthDate'])),
-        'bio': json['bio'] == null ? undefined : json['bio'],
-        'photos': json['photos'] == null ? undefined : ((json['photos'] as Array<any>).map(AuthorPhotoFromJSON)),
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'slug': json['slug'] === undefined ? undefined : json['slug'] === null ? null : json['slug'],
+        'alternativeNames': json['alternativeNames'] === undefined ? undefined : json['alternativeNames'] === null ? null : json['alternativeNames'],
+        'deathDate': json['deathDate'] === undefined ? undefined : json['deathDate'] === null ? null : (parseDateTime(json['deathDate'])),
+        'birthDate': json['birthDate'] === undefined ? undefined : json['birthDate'] === null ? null : (parseDateTime(json['birthDate'])),
+        'bio': json['bio'] === undefined ? undefined : json['bio'] === null ? null : json['bio'],
+        'photos': json['photos'] === undefined ? undefined : json['photos'] === null ? null : ((json['photos'] as Array<any>).map(AuthorPhotoFromJSON)),
     };
 }
 
-export function AuthorToJSON(json: any): Author {
-    return AuthorToJSONTyped(json, false);
+export function AuthorToJSON(value?: Omit<Author, 'id'> | null): any {
+    return AuthorToJSONTyped(value, false);
 }
 
 export function AuthorToJSONTyped(value?: Omit<Author, 'id'> | null, ignoreDiscriminator: boolean = false): any {
@@ -119,8 +103,8 @@ export function AuthorToJSONTyped(value?: Omit<Author, 'id'> | null, ignoreDiscr
         'name': value['name'],
         'slug': value['slug'],
         'alternativeNames': value['alternativeNames'],
-        'deathDate': value['deathDate'] === null ? null : ((value['deathDate'] as any)?.toISOString()),
-        'birthDate': value['birthDate'] === null ? null : ((value['birthDate'] as any)?.toISOString()),
+        'deathDate': value['deathDate'] == null ? value['deathDate'] : serializeDateTime(value['deathDate']),
+        'birthDate': value['birthDate'] == null ? value['birthDate'] : serializeDateTime(value['birthDate']),
         'bio': value['bio'],
         'photos': value['photos'] == null ? undefined : ((value['photos'] as Array<any>).map(AuthorPhotoToJSON)),
     };

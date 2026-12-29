@@ -12,41 +12,59 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  IsbnDetails,
-} from '../models/index';
 import {
+    type IsbnDetails,
     IsbnDetailsFromJSON,
     IsbnDetailsToJSON,
-} from '../models/index';
+} from '../models/IsbnDetails';
 
 export interface AsinToIsbnRequest {
+    /**
+     * ASIN
+     */
     asin: string;
 }
 
 export interface EanToIsbnRequest {
+    /**
+     * EAN
+     */
     ean: string;
 }
 
 export interface Isbn10ToIsbn13Request {
+    /**
+     * ISBN-10
+     */
     isbn10: string;
 }
 
 export interface Isbn13ToIsbn10Request {
+    /**
+     * ISBN-13
+     */
     isbn13: string;
 }
 
 export interface IsbnToAsinRequest {
+    /**
+     * ISBN
+     */
     isbn: string;
 }
 
 export interface IsbnToEanRequest {
+    /**
+     * ISBN
+     */
     isbn: string;
 }
 
 export interface ParseIsbnRequest {
+    /**
+     * ISBN
+     */
     isbn: string;
 }
 
@@ -56,9 +74,9 @@ export interface ParseIsbnRequest {
 export class IsbnApi extends runtime.BaseAPI {
 
     /**
-     * Convert an Amazon ASIN to ISBN.
+     * Creates request options for asinToIsbn without sending the request
      */
-    async asinToIsbnRaw(requestParameters: AsinToIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+    async asinToIsbnRequestOpts(requestParameters: AsinToIsbnRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['asin'] == null) {
             throw new runtime.RequiredError(
                 'asin',
@@ -84,14 +102,22 @@ export class IsbnApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/isbn/asin-to-isbn/{asin}`;
-        urlPath = urlPath.replace(`{${"asin"}}`, encodeURIComponent(String(requestParameters['asin'])));
+        urlPath = urlPath.replace('{asin}', encodeURIComponent(String(requestParameters['asin'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Convert an Amazon ASIN to ISBN.
+     */
+    async asinToIsbnRaw(requestParameters: AsinToIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+        const requestOptions = await this.asinToIsbnRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => IsbnDetailsFromJSON(jsonValue));
     }
@@ -105,9 +131,9 @@ export class IsbnApi extends runtime.BaseAPI {
     }
 
     /**
-     * Convert an EAN to ISBN.
+     * Creates request options for eanToIsbn without sending the request
      */
-    async eanToIsbnRaw(requestParameters: EanToIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+    async eanToIsbnRequestOpts(requestParameters: EanToIsbnRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['ean'] == null) {
             throw new runtime.RequiredError(
                 'ean',
@@ -133,14 +159,22 @@ export class IsbnApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/isbn/ean-to-isbn/{ean}`;
-        urlPath = urlPath.replace(`{${"ean"}}`, encodeURIComponent(String(requestParameters['ean'])));
+        urlPath = urlPath.replace('{ean}', encodeURIComponent(String(requestParameters['ean'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Convert an EAN to ISBN.
+     */
+    async eanToIsbnRaw(requestParameters: EanToIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+        const requestOptions = await this.eanToIsbnRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => IsbnDetailsFromJSON(jsonValue));
     }
@@ -154,9 +188,9 @@ export class IsbnApi extends runtime.BaseAPI {
     }
 
     /**
-     * Convert an ISBN-10 to ISBN-13.
+     * Creates request options for isbn10ToIsbn13 without sending the request
      */
-    async isbn10ToIsbn13Raw(requestParameters: Isbn10ToIsbn13Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+    async isbn10ToIsbn13RequestOpts(requestParameters: Isbn10ToIsbn13Request): Promise<runtime.RequestOpts> {
         if (requestParameters['isbn10'] == null) {
             throw new runtime.RequiredError(
                 'isbn10',
@@ -182,14 +216,22 @@ export class IsbnApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/isbn/isbn10-to-isbn13/{isbn10}`;
-        urlPath = urlPath.replace(`{${"isbn10"}}`, encodeURIComponent(String(requestParameters['isbn10'])));
+        urlPath = urlPath.replace('{isbn10}', encodeURIComponent(String(requestParameters['isbn10'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Convert an ISBN-10 to ISBN-13.
+     */
+    async isbn10ToIsbn13Raw(requestParameters: Isbn10ToIsbn13Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+        const requestOptions = await this.isbn10ToIsbn13RequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => IsbnDetailsFromJSON(jsonValue));
     }
@@ -203,9 +245,9 @@ export class IsbnApi extends runtime.BaseAPI {
     }
 
     /**
-     * Convert an ISBN-13 to ISBN-10.
+     * Creates request options for isbn13ToIsbn10 without sending the request
      */
-    async isbn13ToIsbn10Raw(requestParameters: Isbn13ToIsbn10Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+    async isbn13ToIsbn10RequestOpts(requestParameters: Isbn13ToIsbn10Request): Promise<runtime.RequestOpts> {
         if (requestParameters['isbn13'] == null) {
             throw new runtime.RequiredError(
                 'isbn13',
@@ -231,14 +273,22 @@ export class IsbnApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/isbn/isbn13-to-isbn10/{isbn13}`;
-        urlPath = urlPath.replace(`{${"isbn13"}}`, encodeURIComponent(String(requestParameters['isbn13'])));
+        urlPath = urlPath.replace('{isbn13}', encodeURIComponent(String(requestParameters['isbn13'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Convert an ISBN-13 to ISBN-10.
+     */
+    async isbn13ToIsbn10Raw(requestParameters: Isbn13ToIsbn10Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+        const requestOptions = await this.isbn13ToIsbn10RequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => IsbnDetailsFromJSON(jsonValue));
     }
@@ -252,9 +302,9 @@ export class IsbnApi extends runtime.BaseAPI {
     }
 
     /**
-     * Convert an ISBN to Amazon ASIN.
+     * Creates request options for isbnToAsin without sending the request
      */
-    async isbnToAsinRaw(requestParameters: IsbnToAsinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+    async isbnToAsinRequestOpts(requestParameters: IsbnToAsinRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['isbn'] == null) {
             throw new runtime.RequiredError(
                 'isbn',
@@ -280,14 +330,22 @@ export class IsbnApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/isbn/isbn-to-asin/{isbn}`;
-        urlPath = urlPath.replace(`{${"isbn"}}`, encodeURIComponent(String(requestParameters['isbn'])));
+        urlPath = urlPath.replace('{isbn}', encodeURIComponent(String(requestParameters['isbn'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Convert an ISBN to Amazon ASIN.
+     */
+    async isbnToAsinRaw(requestParameters: IsbnToAsinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+        const requestOptions = await this.isbnToAsinRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => IsbnDetailsFromJSON(jsonValue));
     }
@@ -301,9 +359,9 @@ export class IsbnApi extends runtime.BaseAPI {
     }
 
     /**
-     * Convert an ISBN to EAN.
+     * Creates request options for isbnToEan without sending the request
      */
-    async isbnToEanRaw(requestParameters: IsbnToEanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+    async isbnToEanRequestOpts(requestParameters: IsbnToEanRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['isbn'] == null) {
             throw new runtime.RequiredError(
                 'isbn',
@@ -329,14 +387,22 @@ export class IsbnApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/isbn/isbn-to-ean/{isbn}`;
-        urlPath = urlPath.replace(`{${"isbn"}}`, encodeURIComponent(String(requestParameters['isbn'])));
+        urlPath = urlPath.replace('{isbn}', encodeURIComponent(String(requestParameters['isbn'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Convert an ISBN to EAN.
+     */
+    async isbnToEanRaw(requestParameters: IsbnToEanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+        const requestOptions = await this.isbnToEanRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => IsbnDetailsFromJSON(jsonValue));
     }
@@ -350,9 +416,9 @@ export class IsbnApi extends runtime.BaseAPI {
     }
 
     /**
-     * Validate an ISBN and split it into its parts.
+     * Creates request options for parseIsbn without sending the request
      */
-    async parseIsbnRaw(requestParameters: ParseIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+    async parseIsbnRequestOpts(requestParameters: ParseIsbnRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['isbn'] == null) {
             throw new runtime.RequiredError(
                 'isbn',
@@ -378,14 +444,22 @@ export class IsbnApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/isbn/isbn-lookup/{isbn}`;
-        urlPath = urlPath.replace(`{${"isbn"}}`, encodeURIComponent(String(requestParameters['isbn'])));
+        urlPath = urlPath.replace('{isbn}', encodeURIComponent(String(requestParameters['isbn'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Validate an ISBN and split it into its parts.
+     */
+    async parseIsbnRaw(requestParameters: ParseIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IsbnDetails>> {
+        const requestOptions = await this.parseIsbnRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => IsbnDetailsFromJSON(jsonValue));
     }

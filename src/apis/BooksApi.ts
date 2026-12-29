@@ -12,62 +12,101 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Book,
-  BookBatchRequest,
-  BookCover,
-  BookEditions,
-} from '../models/index';
 import {
+    type Book,
     BookFromJSON,
     BookToJSON,
+} from '../models/Book';
+import {
+    type BookBatchRequest,
     BookBatchRequestFromJSON,
     BookBatchRequestToJSON,
+} from '../models/BookBatchRequest';
+import {
+    type BookCover,
     BookCoverFromJSON,
     BookCoverToJSON,
+} from '../models/BookCover';
+import {
+    type BookEditions,
     BookEditionsFromJSON,
     BookEditionsToJSON,
-} from '../models/index';
+} from '../models/BookEditions';
 
 export interface GetBookByAsinRequest {
+    /**
+     * ASIN identifier
+     */
     asin: string;
 }
 
 export interface GetBookByIdRequest {
+    /**
+     * Book identifier
+     */
     id: string;
 }
 
 export interface GetBookByIsbnRequest {
+    /**
+     * ISBN identifier
+     */
     isbn: string;
 }
 
 export interface GetBookCoverByAsinRequest {
+    /**
+     * ASIN identifier
+     */
     asin: string;
 }
 
 export interface GetBookCoverByIsbnRequest {
+    /**
+     * ISBN identifier
+     */
     isbn: string;
 }
 
 export interface GetBooksByIsbnsRequest {
+    /**
+     * ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call.
+     */
     bookBatchRequest: BookBatchRequest;
 }
 
 export interface GetEditionsByAsinRequest {
+    /**
+     * ASIN identifier
+     */
     asin: string;
 }
 
 export interface GetEditionsByIsbnRequest {
+    /**
+     * ISBN identifier
+     */
     isbn: string;
 }
 
 export interface SearchBooksRequest {
+    /**
+     * Search text
+     */
     query: string;
-    limit?: number;
-    page?: number;
-    maxResults?: number;
+    /**
+     * Books per page, 1-10. Default 10.
+     */
+    limit?: number | undefined;
+    /**
+     * Page number, starting at 1. Default 1.
+     */
+    page?: number | undefined;
+    /**
+     * Maximum number of results across all pages. Default 100.
+     */
+    maxResults?: number | undefined;
 }
 
 /**
@@ -76,9 +115,9 @@ export interface SearchBooksRequest {
 export class BooksApi extends runtime.BaseAPI {
 
     /**
-     * Look up a book by Amazon ASIN.
+     * Creates request options for getBookByAsin without sending the request
      */
-    async getBookByAsinRaw(requestParameters: GetBookByAsinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Book>> {
+    async getBookByAsinRequestOpts(requestParameters: GetBookByAsinRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['asin'] == null) {
             throw new runtime.RequiredError(
                 'asin',
@@ -104,14 +143,22 @@ export class BooksApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/book/asin/{asin}`;
-        urlPath = urlPath.replace(`{${"asin"}}`, encodeURIComponent(String(requestParameters['asin'])));
+        urlPath = urlPath.replace('{asin}', encodeURIComponent(String(requestParameters['asin'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Look up a book by Amazon ASIN.
+     */
+    async getBookByAsinRaw(requestParameters: GetBookByAsinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Book>> {
+        const requestOptions = await this.getBookByAsinRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => BookFromJSON(jsonValue));
     }
@@ -125,9 +172,9 @@ export class BooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Look up a book by ISBNLab book id.
+     * Creates request options for getBookById without sending the request
      */
-    async getBookByIdRaw(requestParameters: GetBookByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Book>> {
+    async getBookByIdRequestOpts(requestParameters: GetBookByIdRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -153,14 +200,22 @@ export class BooksApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/book/{id}`;
-        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Look up a book by ISBNLab book id.
+     */
+    async getBookByIdRaw(requestParameters: GetBookByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Book>> {
+        const requestOptions = await this.getBookByIdRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => BookFromJSON(jsonValue));
     }
@@ -174,9 +229,9 @@ export class BooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Look up a book by ISBN-10 or ISBN-13.
+     * Creates request options for getBookByIsbn without sending the request
      */
-    async getBookByIsbnRaw(requestParameters: GetBookByIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Book>> {
+    async getBookByIsbnRequestOpts(requestParameters: GetBookByIsbnRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['isbn'] == null) {
             throw new runtime.RequiredError(
                 'isbn',
@@ -202,14 +257,22 @@ export class BooksApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/book/isbn/{isbn}`;
-        urlPath = urlPath.replace(`{${"isbn"}}`, encodeURIComponent(String(requestParameters['isbn'])));
+        urlPath = urlPath.replace('{isbn}', encodeURIComponent(String(requestParameters['isbn'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Look up a book by ISBN-10 or ISBN-13.
+     */
+    async getBookByIsbnRaw(requestParameters: GetBookByIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Book>> {
+        const requestOptions = await this.getBookByIsbnRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => BookFromJSON(jsonValue));
     }
@@ -223,9 +286,9 @@ export class BooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Get the cover image URLs for a book by ASIN.
+     * Creates request options for getBookCoverByAsin without sending the request
      */
-    async getBookCoverByAsinRaw(requestParameters: GetBookCoverByAsinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookCover>> {
+    async getBookCoverByAsinRequestOpts(requestParameters: GetBookCoverByAsinRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['asin'] == null) {
             throw new runtime.RequiredError(
                 'asin',
@@ -251,14 +314,22 @@ export class BooksApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/book/cover/asin/{asin}`;
-        urlPath = urlPath.replace(`{${"asin"}}`, encodeURIComponent(String(requestParameters['asin'])));
+        urlPath = urlPath.replace('{asin}', encodeURIComponent(String(requestParameters['asin'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Get the cover image URLs for a book by ASIN.
+     */
+    async getBookCoverByAsinRaw(requestParameters: GetBookCoverByAsinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookCover>> {
+        const requestOptions = await this.getBookCoverByAsinRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => BookCoverFromJSON(jsonValue));
     }
@@ -272,9 +343,9 @@ export class BooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Get the cover image URLs for a book by ISBN.
+     * Creates request options for getBookCoverByIsbn without sending the request
      */
-    async getBookCoverByIsbnRaw(requestParameters: GetBookCoverByIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookCover>> {
+    async getBookCoverByIsbnRequestOpts(requestParameters: GetBookCoverByIsbnRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['isbn'] == null) {
             throw new runtime.RequiredError(
                 'isbn',
@@ -300,14 +371,22 @@ export class BooksApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/book/cover/isbn/{isbn}`;
-        urlPath = urlPath.replace(`{${"isbn"}}`, encodeURIComponent(String(requestParameters['isbn'])));
+        urlPath = urlPath.replace('{isbn}', encodeURIComponent(String(requestParameters['isbn'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Get the cover image URLs for a book by ISBN.
+     */
+    async getBookCoverByIsbnRaw(requestParameters: GetBookCoverByIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookCover>> {
+        const requestOptions = await this.getBookCoverByIsbnRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => BookCoverFromJSON(jsonValue));
     }
@@ -321,9 +400,9 @@ export class BooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
+     * Creates request options for getBooksByIsbns without sending the request
      */
-    async getBooksByIsbnsRaw(requestParameters: GetBooksByIsbnsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Book>>> {
+    async getBooksByIsbnsRequestOpts(requestParameters: GetBooksByIsbnsRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['bookBatchRequest'] == null) {
             throw new runtime.RequiredError(
                 'bookBatchRequest',
@@ -348,13 +427,21 @@ export class BooksApi extends runtime.BaseAPI {
 
         let urlPath = `/api/batch/book`;
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
             body: BookBatchRequestToJSON(requestParameters['bookBatchRequest']),
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
+     */
+    async getBooksByIsbnsRaw(requestParameters: GetBooksByIsbnsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Book>>> {
+        const requestOptions = await this.getBooksByIsbnsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(BookFromJSON));
     }
@@ -368,9 +455,9 @@ export class BooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Get every other edition of a book by ASIN.
+     * Creates request options for getEditionsByAsin without sending the request
      */
-    async getEditionsByAsinRaw(requestParameters: GetEditionsByAsinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookEditions>> {
+    async getEditionsByAsinRequestOpts(requestParameters: GetEditionsByAsinRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['asin'] == null) {
             throw new runtime.RequiredError(
                 'asin',
@@ -396,14 +483,22 @@ export class BooksApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/editions/asin/{asin}`;
-        urlPath = urlPath.replace(`{${"asin"}}`, encodeURIComponent(String(requestParameters['asin'])));
+        urlPath = urlPath.replace('{asin}', encodeURIComponent(String(requestParameters['asin'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Get every other edition of a book by ASIN.
+     */
+    async getEditionsByAsinRaw(requestParameters: GetEditionsByAsinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookEditions>> {
+        const requestOptions = await this.getEditionsByAsinRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => BookEditionsFromJSON(jsonValue));
     }
@@ -417,9 +512,9 @@ export class BooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Get every other edition of a book by ISBN.
+     * Creates request options for getEditionsByIsbn without sending the request
      */
-    async getEditionsByIsbnRaw(requestParameters: GetEditionsByIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookEditions>> {
+    async getEditionsByIsbnRequestOpts(requestParameters: GetEditionsByIsbnRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['isbn'] == null) {
             throw new runtime.RequiredError(
                 'isbn',
@@ -445,14 +540,22 @@ export class BooksApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/editions/isbn/{isbn}`;
-        urlPath = urlPath.replace(`{${"isbn"}}`, encodeURIComponent(String(requestParameters['isbn'])));
+        urlPath = urlPath.replace('{isbn}', encodeURIComponent(String(requestParameters['isbn'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Get every other edition of a book by ISBN.
+     */
+    async getEditionsByIsbnRaw(requestParameters: GetEditionsByIsbnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookEditions>> {
+        const requestOptions = await this.getEditionsByIsbnRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => BookEditionsFromJSON(jsonValue));
     }
@@ -466,9 +569,9 @@ export class BooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Search books by title, subtitle, author or ISBN.
+     * Creates request options for searchBooks without sending the request
      */
-    async searchBooksRaw(requestParameters: SearchBooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Book>>> {
+    async searchBooksRequestOpts(requestParameters: SearchBooksRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['query'] == null) {
             throw new runtime.RequiredError(
                 'query',
@@ -506,14 +609,22 @@ export class BooksApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/search/book/{query}`;
-        urlPath = urlPath.replace(`{${"query"}}`, encodeURIComponent(String(requestParameters['query'])));
+        urlPath = urlPath.replace('{query}', encodeURIComponent(String(requestParameters['query'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Search books by title, subtitle, author or ISBN.
+     */
+    async searchBooksRaw(requestParameters: SearchBooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Book>>> {
+        const requestOptions = await this.searchBooksRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(BookFromJSON));
     }

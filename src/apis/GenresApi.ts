@@ -12,21 +12,24 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Genre,
-} from '../models/index';
 import {
+    type Genre,
     GenreFromJSON,
     GenreToJSON,
-} from '../models/index';
+} from '../models/Genre';
 
 export interface FindGenreRequest {
+    /**
+     * Name to search for.
+     */
     search: string;
 }
 
 export interface GetGenreRequest {
+    /**
+     * Genre identifier
+     */
     id: string;
 }
 
@@ -36,9 +39,9 @@ export interface GetGenreRequest {
 export class GenresApi extends runtime.BaseAPI {
 
     /**
-     * Find a BISAC genre by name or BISAC code.
+     * Creates request options for findGenre without sending the request
      */
-    async findGenreRaw(requestParameters: FindGenreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Genre>> {
+    async findGenreRequestOpts(requestParameters: FindGenreRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['search'] == null) {
             throw new runtime.RequiredError(
                 'search',
@@ -64,14 +67,22 @@ export class GenresApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/genre/search/{search}`;
-        urlPath = urlPath.replace(`{${"search"}}`, encodeURIComponent(String(requestParameters['search'])));
+        urlPath = urlPath.replace('{search}', encodeURIComponent(String(requestParameters['search'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Find a BISAC genre by name or BISAC code.
+     */
+    async findGenreRaw(requestParameters: FindGenreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Genre>> {
+        const requestOptions = await this.findGenreRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => GenreFromJSON(jsonValue));
     }
@@ -85,9 +96,9 @@ export class GenresApi extends runtime.BaseAPI {
     }
 
     /**
-     * Look up a BISAC genre by id.
+     * Creates request options for getGenre without sending the request
      */
-    async getGenreRaw(requestParameters: GetGenreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Genre>> {
+    async getGenreRequestOpts(requestParameters: GetGenreRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -113,14 +124,22 @@ export class GenresApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/genre/{id}`;
-        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Look up a BISAC genre by id.
+     */
+    async getGenreRaw(requestParameters: GetGenreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Genre>> {
+        const requestOptions = await this.getGenreRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => GenreFromJSON(jsonValue));
     }

@@ -12,21 +12,24 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Author,
-} from '../models/index';
 import {
+    type Author,
     AuthorFromJSON,
     AuthorToJSON,
-} from '../models/index';
+} from '../models/Author';
 
 export interface FindAuthorRequest {
+    /**
+     * Name to search for.
+     */
     search: string;
 }
 
 export interface GetAuthorRequest {
+    /**
+     * Author identifier
+     */
     id: string;
 }
 
@@ -36,9 +39,9 @@ export interface GetAuthorRequest {
 export class AuthorsApi extends runtime.BaseAPI {
 
     /**
-     * Find an author by name.
+     * Creates request options for findAuthor without sending the request
      */
-    async findAuthorRaw(requestParameters: FindAuthorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Author>> {
+    async findAuthorRequestOpts(requestParameters: FindAuthorRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['search'] == null) {
             throw new runtime.RequiredError(
                 'search',
@@ -64,14 +67,22 @@ export class AuthorsApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/author/search/{search}`;
-        urlPath = urlPath.replace(`{${"search"}}`, encodeURIComponent(String(requestParameters['search'])));
+        urlPath = urlPath.replace('{search}', encodeURIComponent(String(requestParameters['search'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Find an author by name.
+     */
+    async findAuthorRaw(requestParameters: FindAuthorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Author>> {
+        const requestOptions = await this.findAuthorRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => AuthorFromJSON(jsonValue));
     }
@@ -85,9 +96,9 @@ export class AuthorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Look up an author by id.
+     * Creates request options for getAuthor without sending the request
      */
-    async getAuthorRaw(requestParameters: GetAuthorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Author>> {
+    async getAuthorRequestOpts(requestParameters: GetAuthorRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -113,14 +124,22 @@ export class AuthorsApi extends runtime.BaseAPI {
         }
 
         let urlPath = `/api/author/{id}`;
-        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
 
-        const response = await this.request({
+        return {
             path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Look up an author by id.
+     */
+    async getAuthorRaw(requestParameters: GetAuthorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Author>> {
+        const requestOptions = await this.getAuthorRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => AuthorFromJSON(jsonValue));
     }

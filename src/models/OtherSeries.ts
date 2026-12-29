@@ -36,58 +36,40 @@ import {
 export interface OtherSeries {
     /**
      * 
-     * @type {number}
-     * @memberof OtherSeries
      */
-    id?: number | null;
+    id?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof OtherSeries
      */
-    identifier?: string | null;
+    identifier?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof OtherSeries
      */
-    slug?: string | null;
+    slug?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof OtherSeries
      */
-    name?: string | null;
+    name?: string | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof OtherSeries
      */
-    number?: number | null;
+    number?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof OtherSeries
      */
-    kind?: OtherSeriesKindEnum | null;
+    kind?: OtherSeriesKindEnum | null | undefined;
     /**
      * 
-     * @type {SeriesParent}
-     * @memberof OtherSeries
      */
-    parent?: SeriesParent | null;
+    parent?: SeriesParent | null | undefined;
     /**
      * 
-     * @type {SeriesBook}
-     * @memberof OtherSeries
      */
-    previousBook?: SeriesBook | null;
+    previousBook?: SeriesBook | null | undefined;
     /**
      * 
-     * @type {SeriesBook}
-     * @memberof OtherSeries
      */
-    nextBook?: SeriesBook | null;
+    nextBook?: SeriesBook | null | undefined;
 }
 
 
@@ -98,7 +80,7 @@ export const OtherSeriesKindEnum = {
     Story: 'story',
     Collection: 'collection',
     Unknown: 'unknown',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 export type OtherSeriesKindEnum = typeof OtherSeriesKindEnum[keyof typeof OtherSeriesKindEnum];
 
@@ -120,20 +102,20 @@ export function OtherSeriesFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'identifier': json['identifier'] == null ? undefined : json['identifier'],
-        'slug': json['slug'] == null ? undefined : json['slug'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'number': json['number'] == null ? undefined : json['number'],
-        'kind': json['kind'] == null ? undefined : json['kind'],
-        'parent': json['parent'] == null ? undefined : SeriesParentFromJSON(json['parent']),
-        'previousBook': json['previousBook'] == null ? undefined : SeriesBookFromJSON(json['previousBook']),
-        'nextBook': json['nextBook'] == null ? undefined : SeriesBookFromJSON(json['nextBook']),
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'identifier': json['identifier'] === undefined ? undefined : json['identifier'] === null ? null : json['identifier'],
+        'slug': json['slug'] === undefined ? undefined : json['slug'] === null ? null : json['slug'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'number': json['number'] === undefined ? undefined : json['number'] === null ? null : json['number'],
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : json['kind'],
+        'parent': json['parent'] === undefined ? undefined : json['parent'] === null ? null : SeriesParentFromJSON(json['parent']),
+        'previousBook': json['previousBook'] === undefined ? undefined : json['previousBook'] === null ? null : SeriesBookFromJSON(json['previousBook']),
+        'nextBook': json['nextBook'] === undefined ? undefined : json['nextBook'] === null ? null : SeriesBookFromJSON(json['nextBook']),
     };
 }
 
-export function OtherSeriesToJSON(json: any): OtherSeries {
-    return OtherSeriesToJSONTyped(json, false);
+export function OtherSeriesToJSON(value?: OtherSeries | null): any {
+    return OtherSeriesToJSONTyped(value, false);
 }
 
 export function OtherSeriesToJSONTyped(value?: OtherSeries | null, ignoreDiscriminator: boolean = false): any {

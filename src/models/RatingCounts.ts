@@ -21,34 +21,24 @@ import { mapValues } from '../runtime';
 export interface RatingCounts {
     /**
      * 
-     * @type {number}
-     * @memberof RatingCounts
      */
-    _1?: number | null;
+    _1?: number | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof RatingCounts
      */
-    _2?: number | null;
+    _2?: number | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof RatingCounts
      */
-    _3?: number | null;
+    _3?: number | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof RatingCounts
      */
-    _4?: number | null;
+    _4?: number | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof RatingCounts
      */
-    _5?: number | null;
+    _5?: number | null | undefined;
 }
 
 /**
@@ -68,16 +58,16 @@ export function RatingCountsFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
-        '_1': json['1'] == null ? undefined : json['1'],
-        '_2': json['2'] == null ? undefined : json['2'],
-        '_3': json['3'] == null ? undefined : json['3'],
-        '_4': json['4'] == null ? undefined : json['4'],
-        '_5': json['5'] == null ? undefined : json['5'],
+        '_1': json['1'] === undefined ? undefined : json['1'] === null ? null : json['1'],
+        '_2': json['2'] === undefined ? undefined : json['2'] === null ? null : json['2'],
+        '_3': json['3'] === undefined ? undefined : json['3'] === null ? null : json['3'],
+        '_4': json['4'] === undefined ? undefined : json['4'] === null ? null : json['4'],
+        '_5': json['5'] === undefined ? undefined : json['5'] === null ? null : json['5'],
     };
 }
 
-export function RatingCountsToJSON(json: any): RatingCounts {
-    return RatingCountsToJSONTyped(json, false);
+export function RatingCountsToJSON(value?: RatingCounts | null): any {
+    return RatingCountsToJSONTyped(value, false);
 }
 
 export function RatingCountsToJSONTyped(value?: RatingCounts | null, ignoreDiscriminator: boolean = false): any {

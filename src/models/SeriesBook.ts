@@ -21,46 +21,32 @@ import { mapValues } from '../runtime';
 export interface SeriesBook {
     /**
      * 
-     * @type {string}
-     * @memberof SeriesBook
      */
-    isbn10?: string | null;
+    isbn10?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SeriesBook
      */
-    isbn13?: string | null;
+    isbn13?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SeriesBook
      */
-    title?: string | null;
+    title?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SeriesBook
      */
-    slug?: string | null;
+    slug?: string | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof SeriesBook
      */
-    number?: number | null;
+    number?: number | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof SeriesBook
      */
-    workId?: number | null;
+    workId?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SeriesBook
      */
-    workSlug?: string | null;
+    workSlug?: string | null | undefined;
 }
 
 /**
@@ -80,18 +66,18 @@ export function SeriesBookFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'isbn10': json['isbn10'] == null ? undefined : json['isbn10'],
-        'isbn13': json['isbn13'] == null ? undefined : json['isbn13'],
-        'title': json['title'] == null ? undefined : json['title'],
-        'slug': json['slug'] == null ? undefined : json['slug'],
-        'number': json['number'] == null ? undefined : json['number'],
-        'workId': json['workId'] == null ? undefined : json['workId'],
-        'workSlug': json['workSlug'] == null ? undefined : json['workSlug'],
+        'isbn10': json['isbn10'] === undefined ? undefined : json['isbn10'] === null ? null : json['isbn10'],
+        'isbn13': json['isbn13'] === undefined ? undefined : json['isbn13'] === null ? null : json['isbn13'],
+        'title': json['title'] === undefined ? undefined : json['title'] === null ? null : json['title'],
+        'slug': json['slug'] === undefined ? undefined : json['slug'] === null ? null : json['slug'],
+        'number': json['number'] === undefined ? undefined : json['number'] === null ? null : json['number'],
+        'workId': json['workId'] === undefined ? undefined : json['workId'] === null ? null : json['workId'],
+        'workSlug': json['workSlug'] === undefined ? undefined : json['workSlug'] === null ? null : json['workSlug'],
     };
 }
 
-export function SeriesBookToJSON(json: any): SeriesBook {
-    return SeriesBookToJSONTyped(json, false);
+export function SeriesBookToJSON(value?: SeriesBook | null): any {
+    return SeriesBookToJSONTyped(value, false);
 }
 
 export function SeriesBookToJSONTyped(value?: SeriesBook | null, ignoreDiscriminator: boolean = false): any {

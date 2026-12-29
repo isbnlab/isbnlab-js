@@ -21,22 +21,16 @@ import { mapValues } from '../runtime';
 export interface SeriesParent {
     /**
      * 
-     * @type {number}
-     * @memberof SeriesParent
      */
-    id?: number | null;
+    id?: number | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SeriesParent
      */
-    slug?: string | null;
+    slug?: string | null | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SeriesParent
      */
-    name?: string | null;
+    name?: string | null | undefined;
 }
 
 /**
@@ -56,14 +50,14 @@ export function SeriesParentFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'slug': json['slug'] == null ? undefined : json['slug'],
-        'name': json['name'] == null ? undefined : json['name'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'slug': json['slug'] === undefined ? undefined : json['slug'] === null ? null : json['slug'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
     };
 }
 
-export function SeriesParentToJSON(json: any): SeriesParent {
-    return SeriesParentToJSONTyped(json, false);
+export function SeriesParentToJSON(value?: SeriesParent | null): any {
+    return SeriesParentToJSONTyped(value, false);
 }
 
 export function SeriesParentToJSONTyped(value?: SeriesParent | null, ignoreDiscriminator: boolean = false): any {

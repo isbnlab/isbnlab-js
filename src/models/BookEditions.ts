@@ -29,28 +29,20 @@ import {
 export interface BookEditions {
     /**
      * 
-     * @type {string}
-     * @memberof BookEditions
      */
-    isbn13?: string | null;
+    isbn13?: string | null | undefined;
     /**
      * 
-     * @type {Array<EditionRef>}
-     * @memberof BookEditions
      */
-    otherEditions?: Array<EditionRef> | null;
+    otherEditions?: Array<EditionRef> | null | undefined;
     /**
      * 
-     * @type {EditionRef}
-     * @memberof BookEditions
      */
-    previousEdition?: EditionRef | null;
+    previousEdition?: EditionRef | null | undefined;
     /**
      * 
-     * @type {EditionRef}
-     * @memberof BookEditions
      */
-    nextEdition?: EditionRef | null;
+    nextEdition?: EditionRef | null | undefined;
 }
 
 /**
@@ -70,15 +62,15 @@ export function BookEditionsFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
-        'isbn13': json['isbn13'] == null ? undefined : json['isbn13'],
-        'otherEditions': json['otherEditions'] == null ? undefined : ((json['otherEditions'] as Array<any>).map(EditionRefFromJSON)),
-        'previousEdition': json['previousEdition'] == null ? undefined : EditionRefFromJSON(json['previousEdition']),
-        'nextEdition': json['nextEdition'] == null ? undefined : EditionRefFromJSON(json['nextEdition']),
+        'isbn13': json['isbn13'] === undefined ? undefined : json['isbn13'] === null ? null : json['isbn13'],
+        'otherEditions': json['otherEditions'] === undefined ? undefined : json['otherEditions'] === null ? null : ((json['otherEditions'] as Array<any>).map(EditionRefFromJSON)),
+        'previousEdition': json['previousEdition'] === undefined ? undefined : json['previousEdition'] === null ? null : EditionRefFromJSON(json['previousEdition']),
+        'nextEdition': json['nextEdition'] === undefined ? undefined : json['nextEdition'] === null ? null : EditionRefFromJSON(json['nextEdition']),
     };
 }
 
-export function BookEditionsToJSON(json: any): BookEditions {
-    return BookEditionsToJSONTyped(json, false);
+export function BookEditionsToJSON(value?: BookEditions | null): any {
+    return BookEditionsToJSONTyped(value, false);
 }
 
 export function BookEditionsToJSONTyped(value?: BookEditions | null, ignoreDiscriminator: boolean = false): any {

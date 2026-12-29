@@ -21,22 +21,16 @@ import { mapValues } from '../runtime';
 export interface RatingSummary {
     /**
      * 
-     * @type {number}
-     * @memberof RatingSummary
      */
-    average?: number | null;
+    average?: number | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof RatingSummary
      */
-    count?: number | null;
+    count?: number | null | undefined;
     /**
      * 
-     * @type {number}
-     * @memberof RatingSummary
      */
-    sum?: number | null;
+    sum?: number | null | undefined;
 }
 
 /**
@@ -56,14 +50,14 @@ export function RatingSummaryFromJSONTyped(json: any, ignoreDiscriminator: boole
     }
     return {
         
-        'average': json['average'] == null ? undefined : json['average'],
-        'count': json['count'] == null ? undefined : json['count'],
-        'sum': json['sum'] == null ? undefined : json['sum'],
+        'average': json['average'] === undefined ? undefined : json['average'] === null ? null : json['average'],
+        'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
+        'sum': json['sum'] === undefined ? undefined : json['sum'] === null ? null : json['sum'],
     };
 }
 
-export function RatingSummaryToJSON(json: any): RatingSummary {
-    return RatingSummaryToJSONTyped(json, false);
+export function RatingSummaryToJSON(value?: RatingSummary | null): any {
+    return RatingSummaryToJSONTyped(value, false);
 }
 
 export function RatingSummaryToJSONTyped(value?: RatingSummary | null, ignoreDiscriminator: boolean = false): any {

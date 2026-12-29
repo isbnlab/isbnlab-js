@@ -11,6 +11,7 @@ vitest.config.mts
 .gitignore
 .npmignore
 .github/**
+docs/**
 test/**
 tests/**
 git_push.sh
